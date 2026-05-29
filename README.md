@@ -1,97 +1,165 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# BusinessApp
 
-# Getting Started
+Production-grade React Native app for Indian MSMEs (Gujarat-first), built with TypeScript, offline-first storage, Firebase, and a modular feature architecture.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Tech stack
 
-## Step 1: Start Metro
+| Layer        | Libraries                                              |
+| ------------ | ------------------------------------------------------ |
+| Core         | React Native **0.85.3**, React 19, TypeScript (strict) |
+| Navigation   | React Navigation (native stack + bottom tabs)          |
+| State        | Zustand                                                |
+| Server state | TanStack Query                                         |
+| UI           | NativeWind 4 + Tailwind CSS                            |
+| Forms        | React Hook Form + Zod                                  |
+| Storage      | MMKV, SQLite                                           |
+| Backend      | Firebase Auth, Firestore, Storage, FCM                 |
+| i18n         | i18next (English + Gujarati)                           |
+| Tooling      | ESLint, Prettier, Husky, lint-staged, commitlint       |
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Requirements
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Node.js** ≥ 22.11
+- **pnpm** ≥ 9 (`corepack enable` or [install pnpm](https://pnpm.io/installation))
+- **Xcode** 16+ (macOS, iOS)
+- **Android Studio** Ladybug+ with SDK **36**
+- **JDK** 17+
+- **Ruby** + Bundler (iOS CocoaPods)
+- **Firebase** project with Phone Auth enabled
 
-```sh
-# Using npm
-npm start
+## Quick start
 
-# OR using Yarn
-yarn start
+```bash
+cd ~/Documents/BusinessApp
+pnpm install
+cp .env.example .env   # or use .env.development
 ```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
 
 ### Android
 
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+pnpm android
+# or
+cd android && ./gradlew assembleDebug
 ```
 
 ### iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+cd ios && bundle install && bundle exec pod install && cd ..
+pnpm ios
 ```
 
-Then, and every time you update your native dependencies, run:
+Open `ios/BusinessApp.xcworkspace` in Xcode (not `.xcodeproj`).
 
-```sh
-bundle exec pod install
+> **Note:** If Xcode reports a missing iOS platform, install the matching runtime under **Xcode → Settings → Components**.
+
+## Environment
+
+| File               | Purpose                                    |
+| ------------------ | ------------------------------------------ |
+| `.env.development` | Local dev defaults                         |
+| `.env.production`  | Production values                          |
+| `.env`             | Active env (gitignored; copy from example) |
+
+Variables are read via `react-native-config` in `src/app/config/env.ts`.
+
+## Firebase setup
+
+1. Create a Firebase project and enable **Phone Authentication**.
+2. Replace placeholder configs:
+   - `android/app/google-services.json`
+   - `ios/BusinessApp/GoogleService-Info.plist`
+3. Add your Android SHA-1/SHA-256 in Firebase Console.
+4. For FCM, upload APNs key in Firebase → Cloud Messaging.
+
+## Project structure
+
+```
+src/
+├── app/           # Cross-cutting: navigation, theme, i18n, config, DB, services
+├── shared/        # Reusable UI, layouts, forms
+└── features/      # auth, splash, dashboard, customers, billing
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Architecture principles
 
-```sh
-# Using npm
-npm run ios
+- **Feature modules** own screens, hooks, stores, and APIs.
+- **Offline-first:** MMKV for fast key-value; SQLite for relational data; `BaseRepository` + `syncService` ready for sync.
+- **AI-ready:** `aiService` abstraction for future LLM integrations without coupling features to vendors.
+- **Typed navigation:** `RootStackParamList` in `src/app/types/navigation.ts`.
 
-# OR using Yarn
-yarn ios
+## Features (initial)
+
+| Module    | Description                               |
+| --------- | ----------------------------------------- |
+| Splash    | Animated boot + DB init + auth routing    |
+| Auth      | Mobile OTP (Firebase + dev mock fallback) |
+| Dashboard | Sales / customers / pending payment cards |
+| Customers | List + add/edit (mock data)               |
+| Billing   | Invoice list + create invoice scaffold    |
+
+## Localization
+
+- English: `src/app/localization/locales/en.json`
+- Gujarati: `src/app/localization/locales/gu.json`
+
+```ts
+import { useLocale } from '@app/hooks/useLocale';
+
+const { t, setLocale } = useLocale();
+setLocale('gu');
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Scripts
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+| Script           | Description               |
+| ---------------- | ------------------------- |
+| `pnpm start`     | Metro bundler             |
+| `pnpm android`   | Run on Android            |
+| `pnpm ios`       | Run on iOS                |
+| `pnpm lint`      | ESLint                    |
+| `pnpm lint:fix`  | ESLint with autofix       |
+| `pnpm format`    | Prettier write            |
+| `pnpm typecheck` | `tsc --noEmit`            |
+| `pnpm test`      | Jest                      |
+| `pnpm pods`      | `pod install` via Bundler |
 
-## Step 3: Modify your app
+## Path aliases
 
-Now that you have successfully run the app, let's make changes!
+| Alias         | Path             |
+| ------------- | ---------------- |
+| `@/*`         | `src/*`          |
+| `@app/*`      | `src/app/*`      |
+| `@shared/*`   | `src/shared/*`   |
+| `@features/*` | `src/features/*` |
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Code quality
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- **Husky** pre-commit: lint-staged (ESLint + Prettier)
+- **commitlint**: conventional commits
+- **TypeScript**: `strict` mode enabled
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Platform targets
 
-## Congratulations! :tada:
+| Platform                   | Target |
+| -------------------------- | ------ |
+| Android min SDK            | 24     |
+| Android compile/target SDK | 36     |
+| iOS deployment target      | 15.1   |
+| JS engine                  | Hermes |
 
-You've successfully run and modified your React Native App. :partying_face:
+## Build status
 
-### Now what?
+- **Android:** `assembleDebug` verified
+- **iOS:** CocoaPods integrated (89 pods); build requires matching Xcode iOS simulator runtime
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## pnpm notes
 
-# Troubleshooting
+- `packageManager` field pins pnpm **11.4.0**
+- `react-native-sqlite-storage` is patched for Gradle 9 (`jcenter` → `mavenCentral`)
+- Extra hoisted deps: `@react-native/gradle-plugin`, `@react-native/codegen`
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## License
 
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Private — BusinessApp MSME platform.

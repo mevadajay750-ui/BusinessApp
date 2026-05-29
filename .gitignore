@@ -35,9 +35,15 @@ local.properties
 !debug.keystore
 .kotlin/
 
+# Environment
+.env
+.env.local
+.env.*.local
+
 # node.js
 #
 node_modules/
+pnpm-debug.log
 npm-debug.log
 yarn-error.log
 

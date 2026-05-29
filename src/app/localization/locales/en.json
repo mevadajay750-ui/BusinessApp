@@ -1,0 +1,43 @@
+{
+  "common": {
+    "appName": "BusinessApp",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "empty": "No data found"
+  },
+  "splash": {
+    "tagline": "Smart business tools for MSMEs"
+  },
+  "auth": {
+    "title": "Sign in",
+    "phoneLabel": "Mobile number",
+    "phonePlaceholder": "Enter 10-digit mobile",
+    "sendOtp": "Send OTP",
+    "verifyOtp": "Verify OTP",
+    "otpLabel": "Enter OTP",
+    "otpSent": "OTP sent to {{phone}}"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "sales": "Today's Sales",
+    "customers": "Customers",
+    "pending": "Pending Payments"
+  },
+  "customers": {
+    "title": "Customers",
+    "add": "Add Customer",
+    "edit": "Edit Customer",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "billing": {
+    "title": "Billing",
+    "invoices": "Invoices",
+    "create": "Create Invoice",
+    "amount": "Amount",
+    "status": "Status"
+  }
+}

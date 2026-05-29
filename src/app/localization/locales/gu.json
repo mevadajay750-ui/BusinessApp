@@ -1,0 +1,43 @@
+{
+  "common": {
+    "appName": "બિઝનેસએપ",
+    "loading": "લોડ થઈ રહ્યું છે...",
+    "save": "સાચવો",
+    "cancel": "રદ કરો",
+    "retry": "ફરી પ્રયાસ કરો",
+    "empty": "કોઈ ડેટા મળ્યો નથી"
+  },
+  "splash": {
+    "tagline": "એમએસએમઈ માટે સ્માર્ટ બિઝનેસ ટૂલ્સ"
+  },
+  "auth": {
+    "title": "સાઇન ઇન",
+    "phoneLabel": "મોબાઇલ નંબર",
+    "phonePlaceholder": "૧૦ અંકનો મોબાઇલ દાખલ કરો",
+    "sendOtp": "OTP મોકલો",
+    "verifyOtp": "OTP ચકાસો",
+    "otpLabel": "OTP દાખલ કરો",
+    "otpSent": "{{phone}} પર OTP મોકલ્યો"
+  },
+  "dashboard": {
+    "title": "ડેશબોર્ડ",
+    "sales": "આજની વેચાણ",
+    "customers": "ગ્રાહકો",
+    "pending": "બાકી ચુકવણી"
+  },
+  "customers": {
+    "title": "ગ્રાહકો",
+    "add": "ગ્રાહક ઉમેરો",
+    "edit": "ગ્રાહક સંપાદિત કરો",
+    "name": "નામ",
+    "phone": "ફોન",
+    "email": "ઇમેઇલ"
+  },
+  "billing": {
+    "title": "બિલિંગ",
+    "invoices": "ઇન્વૉઇસ",
+    "create": "ઇન્વૉઇસ બનાવો",
+    "amount": "રકમ",
+    "status": "સ્થિતિ"
+  }
+}
