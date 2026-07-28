@@ -9,4 +9,6 @@ export const ROUTES = {
   CUSTOMER_FORM: 'CustomerForm',
   BILLING: 'Billing',
   INVOICE_CREATE: 'InvoiceCreate',
+  SETTINGS: 'Settings',
+  THEME_SHOWCASE: 'ThemeShowcase',
 } as const;

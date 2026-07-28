@@ -1,3 +1,5 @@
+require 'fileutils'
+
 # Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
@@ -9,13 +11,8 @@ platform :ios, '15.1'
 prepare_react_native_project!
 
 $RNFirebaseAsStaticFramework = true
+use_frameworks! :linkage => :static
 use_modular_headers!
-
-linkage = ENV['USE_FRAMEWORKS']
-if linkage != nil
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
-  use_frameworks! :linkage => linkage.to_sym
-end
 
 target 'BusinessApp' do
   config = use_native_modules!
@@ -33,5 +30,53 @@ target 'BusinessApp' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # gRPC expects this modulemap under Headers/Private/grpc after pod install
+    grpc_headers_dir = File.join(installer.sandbox.root, 'Headers/Private/grpc')
+    modulemap_src = File.join(installer.sandbox.root, 'Target Support Files/gRPC-Core/gRPC-Core.modulemap')
+    modulemap_dst = File.join(grpc_headers_dir, 'gRPC-Core.modulemap')
+    if File.exist?(modulemap_src) && !File.exist?(modulemap_dst)
+      FileUtils.mkdir_p(grpc_headers_dir)
+      FileUtils.cp(modulemap_src, modulemap_dst)
+    end
+
+    worklets_cpp_headers = Pod::Executable.execute_command(
+      'node',
+      ['-p', "require('path').dirname(require.resolve('react-native-worklets/package.json')) + '/Common/cpp'"],
+      Dir.pwd
+    ).strip
+
+    installer.aggregate_targets.each do |aggregate_target|
+      aggregate_target.user_project.native_targets.each do |target|
+        next unless target.name == 'BusinessApp'
+
+        target.build_configurations.each do |config|
+          config.build_settings['OTHER_LDFLAGS'] ||= '$(inherited)'
+          config.build_settings['OTHER_LDFLAGS'] << ' -framework Photos'
+        end
+      end
+    end
+
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+
+        if ['RNWorklets', 'RNReanimated'].include?(target.name)
+          config.build_settings['HEADER_SEARCH_PATHS'] ||= '$(inherited)'
+          config.build_settings['HEADER_SEARCH_PATHS'] << ' "${PODS_TARGET_SRCROOT}/Common/cpp" "${PODS_TARGET_SRCROOT}/apple"'
+        end
+
+        if target.name == 'RNReanimated' && File.directory?(worklets_cpp_headers)
+          config.build_settings['HEADER_SEARCH_PATHS'] ||= '$(inherited)'
+          config.build_settings['HEADER_SEARCH_PATHS'] << " \"#{worklets_cpp_headers}\""
+        end
+
+        if target.name.start_with?('RNFB')
+          config.build_settings['CLANG_ENABLE_MODULES'] = 'NO'
+          config.build_settings['HEADER_SEARCH_PATHS'] ||= '$(inherited)'
+          config.build_settings['HEADER_SEARCH_PATHS'] << ' "${PODS_ROOT}/Headers/Public/React-Core" "${PODS_ROOT}/React-Core-prebuilt/React.xcframework/Headers"'
+        end
+      end
+    end
   end
 end

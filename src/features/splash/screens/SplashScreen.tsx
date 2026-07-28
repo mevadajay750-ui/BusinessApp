@@ -49,12 +49,12 @@ export function SplashScreen() {
   }, [isAuthenticated, isHydrated, navigation]);
 
   return (
-    <View className="flex-1 items-center justify-center bg-primary-600">
+    <View className="flex-1 items-center justify-center bg-primary">
       <Animated.View style={{ transform: [{ scale }], opacity }} className="items-center">
-        <Text variant="h1" className="text-white">
+        <Text variant="h1" className="text-primary-foreground">
           {t('common.appName')}
         </Text>
-        <Text variant="body" className="mt-2 text-center text-blue-100">
+        <Text variant="body" className="mt-2 text-center text-primary-foreground/80">
           {t('splash.tagline')}
         </Text>
       </Animated.View>

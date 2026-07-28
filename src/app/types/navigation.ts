@@ -10,6 +10,7 @@ export type AppTabParamList = {
   [ROUTES.DASHBOARD]: undefined;
   [ROUTES.CUSTOMERS]: undefined;
   [ROUTES.BILLING]: undefined;
+  [ROUTES.SETTINGS]: undefined;
 };
 
 export type RootStackParamList = {
@@ -18,6 +19,7 @@ export type RootStackParamList = {
   [ROUTES.APP]: NavigatorScreenParams<AppTabParamList>;
   [ROUTES.CUSTOMER_FORM]: { customerId?: string };
   [ROUTES.INVOICE_CREATE]: undefined;
+  [ROUTES.THEME_SHOWCASE]: undefined;
 };
 
 declare global {

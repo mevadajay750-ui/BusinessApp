@@ -21,12 +21,14 @@ export function Header({ title, subtitle, onBack, right, className }: Props) {
             accessibilityRole="button"
             accessibilityLabel="Go back"
             onPress={onBack}
-            className="mr-1 h-10 w-10 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-700">
-            <Text variant="label">←</Text>
+            className="mr-1 min-h-touch min-w-touch items-center justify-center rounded-full bg-secondary">
+            <Text variant="label" className="text-text-primary">
+              ←
+            </Text>
           </Pressable>
         ) : null}
         <View className="flex-1">
-          <Text variant="h2">{title}</Text>
+          <Text variant="heading2">{title}</Text>
           {subtitle ? (
             <Text variant="caption" className="mt-0.5">
               {subtitle}

@@ -1,5 +1,5 @@
 import { useLocale } from '@app/hooks/useLocale';
-import { Card, Text } from '@shared/ui';
+import { Badge, Card, Text } from '@shared/ui';
 import { memo } from 'react';
 import { View } from 'react-native';
 
@@ -10,10 +10,10 @@ type Props = {
   onPress?: () => void;
 };
 
-const statusColor: Record<Invoice['status'], string> = {
-  paid: 'text-emerald-600',
-  pending: 'text-amber-600',
-  overdue: 'text-red-600',
+const statusBadgeVariant: Record<Invoice['status'], 'paid' | 'pending' | 'overdue'> = {
+  paid: 'paid',
+  pending: 'pending',
+  overdue: 'overdue',
 };
 
 function InvoiceCardComponent({ invoice, onPress }: Props) {
@@ -23,18 +23,19 @@ function InvoiceCardComponent({ invoice, onPress }: Props) {
     <Card onPress={onPress} className="mb-3">
       <View className="flex-row items-start justify-between">
         <View>
-          <Text variant="h3">{invoice.id}</Text>
-          <Text variant="bodySm" className="mt-1">
+          <Text variant="heading3">{invoice.id}</Text>
+          <Text variant="caption" className="mt-1">
             {invoice.customerName}
           </Text>
         </View>
-        <Text variant="h3">₹{invoice.amount.toLocaleString('en-IN')}</Text>
+        <Text variant="invoiceAmount">₹{invoice.amount.toLocaleString('en-IN')}</Text>
       </View>
-      <View className="mt-3 flex-row justify-between">
+      <View className="mt-3 flex-row items-center justify-between">
         <Text variant="caption">{invoice.createdAt}</Text>
-        <Text variant="label" className={statusColor[invoice.status]}>
-          {t('billing.status')}: {invoice.status}
-        </Text>
+        <Badge
+          label={`${t('billing.status')}: ${invoice.status}`}
+          variant={statusBadgeVariant[invoice.status]}
+        />
       </View>
     </Card>
   );

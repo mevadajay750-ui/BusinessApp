@@ -7,23 +7,39 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0C80B921A6F3F58F76C31292 /* libPods-BusinessApp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-BusinessApp.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1A53795B85324965A97D50E2 /* NotoSansGujarati-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A743F68679A54FB784A30F1E /* NotoSansGujarati-Regular.ttf */; };
+		3983E2FA5E594D5D805168AD /* DMSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 81C49F1600714339870B53C7 /* DMSans-Medium.ttf */; };
 		4816CB647CA3FEA4A7414E6C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		4D171A390A8B413F8945F189 /* DMSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0AE200F356F84524B8AA123B /* DMSans-SemiBold.ttf */; };
+		51F4EAB40CA341E78583CDF9 /* NotoSansGujarati-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4B9CD5B962434B40B56FB731 /* NotoSansGujarati-Medium.ttf */; };
+		58A7B088055647AD99EBDEDD /* NotoSansGujarati-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 468D7E8B4B2F442E8ED0CD31 /* NotoSansGujarati-SemiBold.ttf */; };
+		712B7CE4B50D475F82EF744C /* NotoSansGujarati-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 307E7784BFCF4FD9BC005647 /* NotoSansGujarati-Bold.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		78D6178358744222A25A3724 /* DMSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 922621B1DAB641FB9A280CE8 /* DMSans-Bold.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		CA0F21431844094FA2CD295E /* Pods_BusinessApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4410B7FCF741916B4C707AE1 /* Pods_BusinessApp.framework */; };
+		D2DD4AD8A5AF40909E593B3E /* DMSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2CC8ED20159A4AA19D00D71A /* DMSans-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0AE200F356F84524B8AA123B /* DMSans-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "DMSans-SemiBold.ttf"; path = "../assets/fonts/DMSans-SemiBold.ttf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* BusinessApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BusinessApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = BusinessApp/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = BusinessApp/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = BusinessApp/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2CC8ED20159A4AA19D00D71A /* DMSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "DMSans-Regular.ttf"; path = "../assets/fonts/DMSans-Regular.ttf"; sourceTree = "<group>"; };
+		307E7784BFCF4FD9BC005647 /* NotoSansGujarati-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansGujarati-Bold.ttf"; path = "../assets/fonts/NotoSansGujarati-Bold.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-BusinessApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BusinessApp.debug.xcconfig"; path = "Target Support Files/Pods-BusinessApp/Pods-BusinessApp.debug.xcconfig"; sourceTree = "<group>"; };
+		4410B7FCF741916B4C707AE1 /* Pods_BusinessApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BusinessApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		468D7E8B4B2F442E8ED0CD31 /* NotoSansGujarati-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansGujarati-SemiBold.ttf"; path = "../assets/fonts/NotoSansGujarati-SemiBold.ttf"; sourceTree = "<group>"; };
+		4B9CD5B962434B40B56FB731 /* NotoSansGujarati-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansGujarati-Medium.ttf"; path = "../assets/fonts/NotoSansGujarati-Medium.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-BusinessApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BusinessApp.release.xcconfig"; path = "Target Support Files/Pods-BusinessApp/Pods-BusinessApp.release.xcconfig"; sourceTree = "<group>"; };
-		5DCACB8F33CDC322A6C60F78 /* libPods-BusinessApp.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-BusinessApp.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = BusinessApp/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = BusinessApp/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		81C49F1600714339870B53C7 /* DMSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "DMSans-Medium.ttf"; path = "../assets/fonts/DMSans-Medium.ttf"; sourceTree = "<group>"; };
+		922621B1DAB641FB9A280CE8 /* DMSans-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "DMSans-Bold.ttf"; path = "../assets/fonts/DMSans-Bold.ttf"; sourceTree = "<group>"; };
+		A743F68679A54FB784A30F1E /* NotoSansGujarati-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansGujarati-Regular.ttf"; path = "../assets/fonts/NotoSansGujarati-Regular.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -32,13 +48,29 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* libPods-BusinessApp.a in Frameworks */,
+				CA0F21431844094FA2CD295E /* Pods_BusinessApp.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		03F4C0266E954ABBBE25D558 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2CC8ED20159A4AA19D00D71A /* DMSans-Regular.ttf */,
+				81C49F1600714339870B53C7 /* DMSans-Medium.ttf */,
+				922621B1DAB641FB9A280CE8 /* DMSans-Bold.ttf */,
+				4B9CD5B962434B40B56FB731 /* NotoSansGujarati-Medium.ttf */,
+				0AE200F356F84524B8AA123B /* DMSans-SemiBold.ttf */,
+				307E7784BFCF4FD9BC005647 /* NotoSansGujarati-Bold.ttf */,
+				468D7E8B4B2F442E8ED0CD31 /* NotoSansGujarati-SemiBold.ttf */,
+				A743F68679A54FB784A30F1E /* NotoSansGujarati-Regular.ttf */,
+			);
+			name = Resources;
+			path = "";
+			sourceTree = "<group>";
+		};
 		13B07FAE1A68108700A75B9A /* BusinessApp */ = {
 			isa = PBXGroup;
 			children = (
@@ -55,7 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-BusinessApp.a */,
+				4410B7FCF741916B4C707AE1 /* Pods_BusinessApp.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -75,6 +107,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				03F4C0266E954ABBBE25D558 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -162,6 +195,14 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				4816CB647CA3FEA4A7414E6C /* PrivacyInfo.xcprivacy in Resources */,
+				D2DD4AD8A5AF40909E593B3E /* DMSans-Regular.ttf in Resources */,
+				3983E2FA5E594D5D805168AD /* DMSans-Medium.ttf in Resources */,
+				78D6178358744222A25A3724 /* DMSans-Bold.ttf in Resources */,
+				51F4EAB40CA341E78583CDF9 /* NotoSansGujarati-Medium.ttf in Resources */,
+				4D171A390A8B413F8945F189 /* DMSans-SemiBold.ttf in Resources */,
+				712B7CE4B50D475F82EF744C /* NotoSansGujarati-Bold.ttf in Resources */,
+				58A7B088055647AD99EBDEDD /* NotoSansGujarati-SemiBold.ttf in Resources */,
+				1A53795B85324965A97D50E2 /* NotoSansGujarati-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -286,6 +327,8 @@
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
+					"-framework",
+					Photos,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = BusinessApp;
@@ -315,6 +358,8 @@
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
+					"-framework",
+					Photos,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = BusinessApp;
@@ -374,6 +419,21 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_ROOT}/ReactCommon",
+					"${PODS_ROOT}/ReactCommon/react/nativemodule/core",
+					"${PODS_ROOT}/React-runtimeexecutor",
+					"${PODS_ROOT}/React-runtimeexecutor/platform/ios",
+					"${PODS_ROOT}/ReactCommon-Samples",
+					"${PODS_ROOT}/ReactCommon-Samples/platform/ios",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/view/platform/cxx",
+					"${PODS_ROOT}/React-NativeModulesApple",
+					"${PODS_ROOT}/React-graphics",
+					"${PODS_ROOT}/React-graphics/react/renderer/graphics/platform/ios",
+					"${PODS_ROOT}/React-featureflags",
+					"${PODS_ROOT}/React-renderercss",
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
@@ -449,6 +509,21 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_ROOT}/ReactCommon",
+					"${PODS_ROOT}/ReactCommon/react/nativemodule/core",
+					"${PODS_ROOT}/React-runtimeexecutor",
+					"${PODS_ROOT}/React-runtimeexecutor/platform/ios",
+					"${PODS_ROOT}/ReactCommon-Samples",
+					"${PODS_ROOT}/ReactCommon-Samples/platform/ios",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/view/platform/cxx",
+					"${PODS_ROOT}/React-NativeModulesApple",
+					"${PODS_ROOT}/React-graphics",
+					"${PODS_ROOT}/React-graphics/react/renderer/graphics/platform/ios",
+					"${PODS_ROOT}/React-featureflags",
+					"${PODS_ROOT}/React-renderercss",
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,

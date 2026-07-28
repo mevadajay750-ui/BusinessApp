@@ -16,11 +16,11 @@ export function Screen({
   contentClassName,
 }: Props) {
   const content = (
-    <View className={cn('flex-1 px-4 py-4', contentClassName)}>{children}</View>
+    <View className={cn('flex-1 px-screen py-4', contentClassName)}>{children}</View>
   );
 
   return (
-    <SafeAreaView className={cn('flex-1 bg-slate-50 dark:bg-slate-900', className)}>
+    <SafeAreaView className={cn('flex-1 bg-background', className)}>
       {scrollable ? (
         <ScrollView
           keyboardShouldPersistTaps="handled"

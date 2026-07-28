@@ -12,14 +12,18 @@ export function LanguageSwitcher() {
   const { locale, setLocale } = useLocale();
 
   return (
-    <View className="flex-row gap-1 rounded-lg bg-slate-200 p-1 dark:bg-slate-700">
+    <View className="flex-row gap-1 rounded-md bg-secondary p-1">
       {locales.map(({ code, label }) => (
         <Pressable
           key={code}
           accessibilityRole="button"
           onPress={() => setLocale(code)}
-          className={`rounded-md px-2 py-1 ${locale === code ? 'bg-white dark:bg-slate-900' : ''}`}>
-          <Text variant="caption">{label}</Text>
+          className={`min-h-touch rounded-sm px-3 py-1.5 ${locale === code ? 'bg-card' : ''}`}>
+          <Text
+            variant="label"
+            className={locale === code ? 'text-text-primary' : 'text-muted'}>
+            {label}
+          </Text>
         </Pressable>
       ))}
     </View>

@@ -1,4 +1,5 @@
 import { cn } from '@app/lib/cn';
+import { useTheme } from '@app/theme/use-theme';
 import type { PressableProps } from 'react-native';
 import { ActivityIndicator, Pressable } from 'react-native';
 
@@ -15,17 +16,17 @@ type Props = PressableProps & {
 };
 
 const variantStyles: Record<Variant, string> = {
-  primary: 'bg-primary-600 active:bg-primary-700',
-  secondary: 'bg-slate-200 dark:bg-slate-700 active:opacity-80',
-  ghost: 'bg-transparent border border-slate-300 dark:border-slate-600',
-  danger: 'bg-red-600 active:bg-red-700',
+  primary: 'bg-primary active:opacity-90',
+  secondary: 'bg-secondary active:opacity-80',
+  ghost: 'bg-transparent border border-border active:opacity-80',
+  danger: 'bg-danger active:opacity-90',
 };
 
 const labelStyles: Record<Variant, string> = {
-  primary: 'text-white',
-  secondary: 'text-slate-900 dark:text-slate-100',
-  ghost: 'text-slate-800 dark:text-slate-100',
-  danger: 'text-white',
+  primary: 'text-primary-foreground',
+  secondary: 'text-secondary-foreground',
+  ghost: 'text-text-primary',
+  danger: 'text-primary-foreground',
 };
 
 export function Button({
@@ -37,23 +38,29 @@ export function Button({
   labelClassName,
   ...props
 }: Props) {
+  const { colors } = useTheme();
   const isDisabled = disabled || loading;
+
+  const spinnerColor =
+    variant === 'secondary' || variant === 'ghost'
+      ? colors.textPrimary
+      : colors.primaryForeground;
 
   return (
     <Pressable
       accessibilityRole="button"
       disabled={isDisabled}
       className={cn(
-        'min-h-12 items-center justify-center rounded-xl px-4 py-3',
+        'min-h-touch-comfort items-center justify-center rounded-md px-4 py-3',
         variantStyles[variant],
-        isDisabled && 'opacity-50',
+        isDisabled && 'opacity-disabled',
         className,
       )}
       {...props}>
       {loading ? (
-        <ActivityIndicator color={variant === 'secondary' ? '#0f172a' : '#fff'} />
+        <ActivityIndicator color={spinnerColor} />
       ) : (
-        <Text variant="label" className={cn(labelStyles[variant], labelClassName)}>
+        <Text variant="button" className={cn(labelStyles[variant], labelClassName)}>
           {label}
         </Text>
       )}

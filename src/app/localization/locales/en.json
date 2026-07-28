@@ -39,5 +39,43 @@
     "create": "Create Invoice",
     "amount": "Amount",
     "status": "Status"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "App preferences",
+    "appearance": "Appearance",
+    "appearanceHint": "Choose light, dark, or follow your device setting.",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "language": "Language",
+    "languageHint": "Switch between English and Gujarati.",
+    "designSystem": "Design System",
+    "designSystemHint": "Preview colors, typography, and UI components.",
+    "openShowcase": "Open Theme Showcase"
+  },
+  "showcase": {
+    "title": "Theme Showcase",
+    "subtitle": "Design system reference",
+    "colors": "Semantic Colors",
+    "invoiceColors": "Invoice Status Colors",
+    "typography": "Typography",
+    "englishSample": "English specimens",
+    "gujaratiSample": "Gujarati specimens",
+    "gujaratiBody": "દરરોજની બilling માટે સ્પષ્ટ અને વાંચવામાં સરળ અક્ષરો.",
+    "gujaratiHeading": "વ્યવસાય ડેશબોર્ડ",
+    "invoiceAmount": "Invoice Amounts",
+    "tabularHint": "Uses tabular numbers for aligned digits.",
+    "components": "Components",
+    "primaryButton": "Primary Action",
+    "secondaryButton": "Secondary Action",
+    "ghostButton": "Ghost Action",
+    "inputPlaceholder": "Enter value",
+    "cardTitle": "Card Surface",
+    "cardBody": "Calm surfaces with subtle borders for daily business use.",
+    "spacing": "Spacing & Touch Targets",
+    "touchTarget": "Minimum 44dp touch target",
+    "emptyState": "Empty State",
+    "emptyDescription": "Friendly empty states reduce confusion for shop owners."
   }
 }

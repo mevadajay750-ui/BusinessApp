@@ -8,10 +8,7 @@ type Props = PropsWithChildren<{
 }>;
 
 export function Card({ children, onPress, className }: Props) {
-  const base = cn(
-    'rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800',
-    className,
-  );
+  const base = cn('rounded-lg border border-border bg-card p-4 shadow-sm', className);
 
   if (onPress) {
     return (

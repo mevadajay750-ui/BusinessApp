@@ -39,5 +39,43 @@
     "create": "ઇન્વૉઇસ બનાવો",
     "amount": "રકમ",
     "status": "સ્થિતિ"
+  },
+  "settings": {
+    "title": "સેટિંગ્સ",
+    "subtitle": "એપ પસંદગીઓ",
+    "appearance": "દેખાવ",
+    "appearanceHint": "લાઇટ, ડાર્ક અથવા ડિવાઇસ સેટિંગ અનુસાર પસંદ કરો.",
+    "themeLight": "લાઇટ",
+    "themeDark": "ડાર્ક",
+    "themeSystem": "સિસ્ટમ",
+    "language": "ભાષા",
+    "languageHint": "અંગ્રેજી અને ગુજરાતી વચ્ચે બદલો.",
+    "designSystem": "ડિઝાઇન સિસ્ટમ",
+    "designSystemHint": "રંગ, ટાઇપોગ્રાફી અને UI ઘટકો જુઓ.",
+    "openShowcase": "થીમ શોકેસ ખોલો"
+  },
+  "showcase": {
+    "title": "થીમ શોકેસ",
+    "subtitle": "ડિઝાઇન સિસ્ટમ સંદર્ભ",
+    "colors": "સિમેન્ટિક રંગો",
+    "invoiceColors": "ઇન્વૉઇસ સ્થિતિ રંગો",
+    "typography": "ટાઇપોગ્રાફી",
+    "englishSample": "અંગ્રેજી નમુના",
+    "gujaratiSample": "ગુજરાતી નમુના",
+    "gujaratiBody": "દરરોજની બilling માટે સ્પષ્ટ અને વાંચવામાં સરળ અક્ષરો.",
+    "gujaratiHeading": "વ્યવસાય ડેશબોર્ડ",
+    "invoiceAmount": "ઇન્વૉઇસ રકમ",
+    "tabularHint": "સંરेखિત અંકો માટે ટેબ્યુલર નંબર્સ.",
+    "components": "ઘટકો",
+    "primaryButton": "પ્રાથમિક ક્રિયા",
+    "secondaryButton": "ગૌણ ક્રિયા",
+    "ghostButton": "ગોસ્ટ ક્રિયા",
+    "inputPlaceholder": "મૂલ્ય દાખલ કરો",
+    "cardTitle": "કાર્ડ સપાટી",
+    "cardBody": "દૈનિક વ્યવસાય માટે શાંત સપાટી અને સૂક્ષ્મ બોર્ડર.",
+    "spacing": "અંતર અને ટચ ટાર્ગેટ",
+    "touchTarget": "ન્યૂનતમ 44dp ટચ ટાર્ગેટ",
+    "emptyState": "ખali સ્થિતિ",
+    "emptyDescription": "અનુકૂળ ખali સ્થિતિ દુકાન માલિકો માટે સરળ બનાવે છે."
   }
 }

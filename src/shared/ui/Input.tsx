@@ -1,5 +1,5 @@
 import { cn } from '@app/lib/cn';
-import { forwardRef } from 'react';
+import { useTheme } from '@app/theme/use-theme';
 import type { TextInputProps } from 'react-native';
 import { TextInput, View } from 'react-native';
 
@@ -11,28 +11,26 @@ type Props = TextInputProps & {
   containerClassName?: string;
 };
 
-export const Input = forwardRef<TextInput, Props>(function Input(
-  { label, error, containerClassName, className, ...props },
-  ref,
-) {
+export function Input({ label, error, containerClassName, className, ...props }: Props) {
+  const { colors } = useTheme();
+
   return (
     <View className={cn('gap-1.5', containerClassName)}>
       {label ? <Text variant="label">{label}</Text> : null}
       <TextInput
-        ref={ref}
-        placeholderTextColor="#94a3b8"
+        placeholderTextColor={colors.placeholder}
         className={cn(
-          'min-h-12 rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-50',
-          error && 'border-red-500',
+          'min-h-touch-comfort rounded-md border border-border bg-card px-4 font-dm-sans text-base text-text-primary',
+          error && 'border-danger',
           className,
         )}
         {...props}
       />
       {error ? (
-        <Text variant="caption" className="text-red-500">
+        <Text variant="caption" className="text-danger">
           {error}
         </Text>
       ) : null}
     </View>
   );
-});
+}

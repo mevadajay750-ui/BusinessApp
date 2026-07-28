@@ -49,7 +49,7 @@ export function LoginScreen() {
       <Text variant="h1" className="mb-2">
         {t('auth.title')}
       </Text>
-      <Text variant="bodySm" className="mb-8 text-slate-500">
+      <Text variant="bodySm" className="mb-8 text-muted">
         {t('splash.tagline')}
       </Text>
       <Controller

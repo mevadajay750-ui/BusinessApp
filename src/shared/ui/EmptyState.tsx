@@ -13,11 +13,11 @@ type Props = {
 export function EmptyState({ title, description, actionLabel, onAction }: Props) {
   return (
     <View className="flex-1 items-center justify-center gap-3 px-6 py-12">
-      <Text variant="h3" className="text-center">
+      <Text variant="heading3" className="text-center">
         {title}
       </Text>
       {description ? (
-        <Text variant="bodySm" className="text-center">
+        <Text variant="body" className="text-center text-muted">
           {description}
         </Text>
       ) : null}
